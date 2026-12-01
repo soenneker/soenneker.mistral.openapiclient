@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Mistral.OpenApiClient.Models
 {
+    /// <summary>Who last saved the limit.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ActorType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "HUMAN")]
         #pragma warning disable CS1591

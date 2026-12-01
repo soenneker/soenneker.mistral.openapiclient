@@ -26,6 +26,8 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             else if (parseNode.GetChildNode("method_type") is { } nullNodeMethodType && nullNodeMethodType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MethodType = null;
             if (parseNode.GetChildNode("oauth2_server_metadata") is null) { _explicitNullValueOauth2ServerMetadata = default!; _explicitNullProperties?.Remove("oauth2_server_metadata"); }
             else if (parseNode.GetChildNode("oauth2_server_metadata") is { } nullNodeOauth2ServerMetadata && nullNodeOauth2ServerMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Oauth2ServerMetadata = null;
+            if (parseNode.GetChildNode("token_endpoint_auth_method") is null) { _explicitNullValueTokenEndpointAuthMethod = default!; _explicitNullProperties?.Remove("token_endpoint_auth_method"); }
+            else if (parseNode.GetChildNode("token_endpoint_auth_method") is { } nullNodeTokenEndpointAuthMethod && nullNodeTokenEndpointAuthMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenEndpointAuthMethod = null;
         }
 
         /// <summary>OAuth2 client credentials (client_id required; client_secret optional for PKCE flows).</summary>
@@ -61,6 +63,16 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         public global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata Oauth2ServerMetadata { get => _explicitNullValueOauth2ServerMetadata; set { _explicitNullValueOauth2ServerMetadata = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oauth2_server_metadata"); else _explicitNullProperties?.Remove("oauth2_server_metadata"); } }
         private global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata _explicitNullValueOauth2ServerMetadata = default!;
 #endif
+        /// <summary>How the client secret is sent to the token endpoint: in the request body (client_secret_post) or in an HTTP Basic header (client_secret_basic). Defaults to client_secret_post.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod? TokenEndpointAuthMethod { get => _explicitNullValueTokenEndpointAuthMethod; set { _explicitNullValueTokenEndpointAuthMethod = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_endpoint_auth_method"); else _explicitNullProperties?.Remove("token_endpoint_auth_method"); } }
+        private global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod? _explicitNullValueTokenEndpointAuthMethod = default!;
+#nullable restore
+#else
+        public global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod TokenEndpointAuthMethod { get => _explicitNullValueTokenEndpointAuthMethod; set { _explicitNullValueTokenEndpointAuthMethod = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_endpoint_auth_method"); else _explicitNullProperties?.Remove("token_endpoint_auth_method"); } }
+        private global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod _explicitNullValueTokenEndpointAuthMethod = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -83,6 +95,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
                 { "headers", n => { Headers = n.GetCollectionOfObjectValues<global::Soenneker.Mistral.OpenApiClient.Models.ConnectorAuthenticationHeader>(global::Soenneker.Mistral.OpenApiClient.Models.ConnectorAuthenticationHeader.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "method_type", n => { MethodType = n.GetEnumValue<global::Soenneker.Mistral.OpenApiClient.Models.CreateHttpConnectorRequestAuthMethodsItemOneOf1AuthorizationCodeVariant_method_type>(); } },
                 { "oauth2_server_metadata", n => { Oauth2ServerMetadata = n.GetObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata>(global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata.CreateFromDiscriminatorValue); } },
+                { "token_endpoint_auth_method", n => { TokenEndpointAuthMethod = n.GetObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod>(global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -96,7 +109,8 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.AuthData>("auth_data", AuthData);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Mistral.OpenApiClient.Models.ConnectorAuthenticationHeader>("headers", Headers);
             writer.WriteEnumValue<global::Soenneker.Mistral.OpenApiClient.Models.CreateHttpConnectorRequestAuthMethodsItemOneOf1AuthorizationCodeVariant_method_type>("method_type", MethodType);
-            writer.WriteObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata>("oauth2_server_metadata", Oauth2ServerMetadata);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata>("oauth2_server_metadata", Oauth2ServerMetadata);
+            writer.WriteObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod>("token_endpoint_auth_method", TokenEndpointAuthMethod);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

@@ -24,5 +24,9 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         #pragma warning disable CS1591
         TriggerFailed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "SKIPPED")]
+        #pragma warning disable CS1591
+        Skipped,
+        #pragma warning restore CS1591
     }
 }

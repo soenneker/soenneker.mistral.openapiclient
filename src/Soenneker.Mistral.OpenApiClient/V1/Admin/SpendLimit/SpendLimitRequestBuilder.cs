@@ -34,7 +34,7 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Admin.SpendLimit
         {
         }
         /// <summary>
-        /// Get usage, rate, and job limits for the Organization.
+        /// Get the organization&apos;s monthly cap on what it is billed beyond its included usage, with this month&apos;s usage.The spending limits on all usage (organization, workspace, user group, user, API key) are at`/v1/admin/spending-limits`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Mistral.OpenApiClient.Models.LimitsOut"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Admin.SpendLimit
             return await RequestAdapter.SendAsync<global::Soenneker.Mistral.OpenApiClient.Models.LimitsOut>(requestInfo, global::Soenneker.Mistral.OpenApiClient.Models.LimitsOut.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the Organization usage limit.
+        /// Set or remove the organization&apos;s monthly cap on what it is billed beyond its included usage.The spending limits on all usage (organization, workspace, user group, user, API key) are at`/v1/admin/spending-limits`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Mistral.OpenApiClient.Models.LimitsOut"/></returns>
         /// <param name="body">The request body</param>
@@ -72,7 +72,7 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Admin.SpendLimit
             return await RequestAdapter.SendAsync<global::Soenneker.Mistral.OpenApiClient.Models.LimitsOut>(requestInfo, global::Soenneker.Mistral.OpenApiClient.Models.LimitsOut.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get usage, rate, and job limits for the Organization.
+        /// Get the organization&apos;s monthly cap on what it is billed beyond its included usage, with this month&apos;s usage.The spending limits on all usage (organization, workspace, user group, user, API key) are at`/v1/admin/spending-limits`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Admin.SpendLimit
             return requestInfo;
         }
         /// <summary>
-        /// Update the Organization usage limit.
+        /// Set or remove the organization&apos;s monthly cap on what it is billed beyond its included usage.The spending limits on all usage (organization, workspace, user group, user, API key) are at`/v1/admin/spending-limits`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -12,6 +12,14 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         #pragma warning disable CS1591
         Auto,
         #pragma warning restore CS1591
+        [EnumMember(Value = "priority")]
+        #pragma warning disable CS1591
+        Priority,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "fast")]
+        #pragma warning disable CS1591
+        Fast,
+        #pragma warning restore CS1591
         [EnumMember(Value = "standard_only")]
         #pragma warning disable CS1591
         StandardOnly,

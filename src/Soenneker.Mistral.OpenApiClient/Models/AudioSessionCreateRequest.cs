@@ -35,6 +35,8 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             else if (parseNode.GetChildNode("turn") is { } nullNodeTurn && nullNodeTurn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Turn = null;
             if (parseNode.GetChildNode("welcome_message") is null) { _explicitNullValueWelcomeMessage = default!; _explicitNullProperties?.Remove("welcome_message"); }
             else if (parseNode.GetChildNode("welcome_message") is { } nullNodeWelcomeMessage && nullNodeWelcomeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WelcomeMessage = null;
+            if (parseNode.GetChildNode("worker_name") is null) { _explicitNullValueWorkerName = default!; _explicitNullProperties?.Remove("worker_name"); }
+            else if (parseNode.GetChildNode("worker_name") is { } nullNodeWorkerName && nullNodeWorkerName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkerName = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -115,6 +117,16 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         public string WelcomeMessage { get => _explicitNullValueWelcomeMessage; set { _explicitNullValueWelcomeMessage = value; AdditionalData?.Remove("welcome_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("welcome_message"); else _explicitNullProperties?.Remove("welcome_message"); } }
         private string _explicitNullValueWelcomeMessage = default!;
 #endif
+        /// <summary>Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace&apos;s default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WorkerName { get => _explicitNullValueWorkerName; set { _explicitNullValueWorkerName = value; AdditionalData?.Remove("worker_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("worker_name"); else _explicitNullProperties?.Remove("worker_name"); } }
+        private string? _explicitNullValueWorkerName = default!;
+#nullable restore
+#else
+        public string WorkerName { get => _explicitNullValueWorkerName; set { _explicitNullValueWorkerName = value; AdditionalData?.Remove("worker_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("worker_name"); else _explicitNullProperties?.Remove("worker_name"); } }
+        private string _explicitNullValueWorkerName = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Mistral.OpenApiClient.Models.AudioSessionCreateRequest"/> and sets the default values.
         /// </summary>
@@ -138,7 +150,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "agent_id", n => { AgentId = n.GetGuidValue(); } },
                 { "agent_version", n => { AgentVersion = n.GetIntValue(); } },
@@ -149,6 +161,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
                 { "tts", n => { Tts = n.GetObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.AudioTtsConfig>(global::Soenneker.Mistral.OpenApiClient.Models.AudioTtsConfig.CreateFromDiscriminatorValue); } },
                 { "turn", n => { Turn = n.GetObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.AudioTurnConfig>(global::Soenneker.Mistral.OpenApiClient.Models.AudioTurnConfig.CreateFromDiscriminatorValue); } },
                 { "welcome_message", n => { WelcomeMessage = n.GetStringValue(); } },
+                { "worker_name", n => { WorkerName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -167,6 +180,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.AudioTtsConfig>("tts", Tts);
             writer.WriteObjectValue<global::Soenneker.Mistral.OpenApiClient.Models.AudioTurnConfig>("turn", Turn);
             writer.WriteStringValue("welcome_message", WelcomeMessage);
+            writer.WriteStringValue("worker_name", WorkerName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

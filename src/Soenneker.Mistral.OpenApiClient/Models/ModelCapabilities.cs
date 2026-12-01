@@ -32,6 +32,8 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             else if (parseNode.GetChildNode("completion_chat") is { } nullNodeCompletionChat && nullNodeCompletionChat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletionChat = null;
             if (parseNode.GetChildNode("completion_fim") is null) { _explicitNullValueCompletionFim = default!; _explicitNullProperties?.Remove("completion_fim"); }
             else if (parseNode.GetChildNode("completion_fim") is { } nullNodeCompletionFim && nullNodeCompletionFim.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletionFim = null;
+            if (parseNode.GetChildNode("embedding") is null) { _explicitNullValueEmbedding = default!; _explicitNullProperties?.Remove("embedding"); }
+            else if (parseNode.GetChildNode("embedding") is { } nullNodeEmbedding && nullNodeEmbedding.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Embedding = null;
             if (parseNode.GetChildNode("fine_tuning") is null) { _explicitNullValueFineTuning = default!; _explicitNullProperties?.Remove("fine_tuning"); }
             else if (parseNode.GetChildNode("fine_tuning") is { } nullNodeFineTuning && nullNodeFineTuning.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FineTuning = null;
             if (parseNode.GetChildNode("function_calling") is null) { _explicitNullValueFunctionCalling = default!; _explicitNullProperties?.Remove("function_calling"); }
@@ -71,6 +73,9 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         /// <summary>The completion_fim property</summary>
         public bool? CompletionFim { get => _explicitNullValueCompletionFim; set { _explicitNullValueCompletionFim = value; AdditionalData?.Remove("completion_fim"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completion_fim"); else _explicitNullProperties?.Remove("completion_fim"); } }
         private bool? _explicitNullValueCompletionFim = default!;
+        /// <summary>The embedding property</summary>
+        public bool? Embedding { get => _explicitNullValueEmbedding; set { _explicitNullValueEmbedding = value; AdditionalData?.Remove("embedding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embedding"); else _explicitNullProperties?.Remove("embedding"); } }
+        private bool? _explicitNullValueEmbedding = default!;
         /// <summary>The fine_tuning property</summary>
         public bool? FineTuning { get => _explicitNullValueFineTuning; set { _explicitNullValueFineTuning = value; AdditionalData?.Remove("fine_tuning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fine_tuning"); else _explicitNullProperties?.Remove("fine_tuning"); } }
         private bool? _explicitNullValueFineTuning = default!;
@@ -105,6 +110,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             Classification = false;
             CompletionChat = false;
             CompletionFim = false;
+            Embedding = false;
             FineTuning = false;
             FunctionCalling = false;
             Moderation = false;
@@ -129,7 +135,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "audio", n => { Audio = n.GetBoolValue(); } },
                 { "audio_speech", n => { AudioSpeech = n.GetBoolValue(); } },
@@ -138,6 +144,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
                 { "classification", n => { Classification = n.GetBoolValue(); } },
                 { "completion_chat", n => { CompletionChat = n.GetBoolValue(); } },
                 { "completion_fim", n => { CompletionFim = n.GetBoolValue(); } },
+                { "embedding", n => { Embedding = n.GetBoolValue(); } },
                 { "fine_tuning", n => { FineTuning = n.GetBoolValue(); } },
                 { "function_calling", n => { FunctionCalling = n.GetBoolValue(); } },
                 { "moderation", n => { Moderation = n.GetBoolValue(); } },
@@ -161,6 +168,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
             writer.WriteBoolValue("classification", Classification);
             writer.WriteBoolValue("completion_chat", CompletionChat);
             writer.WriteBoolValue("completion_fim", CompletionFim);
+            writer.WriteBoolValue("embedding", Embedding);
             writer.WriteBoolValue("fine_tuning", FineTuning);
             writer.WriteBoolValue("function_calling", FunctionCalling);
             writer.WriteBoolValue("moderation", Moderation);

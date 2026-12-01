@@ -208,6 +208,14 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         #pragma warning disable CS1591
         UserGroupWorkspaceUpdate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "enterprise_account.user.added")]
+        #pragma warning disable CS1591
+        EnterpriseAccountUserAdded,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "enterprise_account.user.removed")]
+        #pragma warning disable CS1591
+        EnterpriseAccountUserRemoved,
+        #pragma warning restore CS1591
         [EnumMember(Value = "billing.information.updated")]
         #pragma warning disable CS1591
         BillingInformationUpdated,
@@ -395,6 +403,10 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         [EnumMember(Value = "api_key.delete")]
         #pragma warning disable CS1591
         ApiKeyDelete,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "api_key.expiration.update")]
+        #pragma warning disable CS1591
+        ApiKeyExpirationUpdate,
         #pragma warning restore CS1591
         [EnumMember(Value = "api_key_policy.update")]
         #pragma warning disable CS1591
@@ -1139,6 +1151,18 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         [EnumMember(Value = "workflow.managed_deployment.status.changed")]
         #pragma warning disable CS1591
         WorkflowManagedDeploymentStatusChanged,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "observability.destination.created")]
+        #pragma warning disable CS1591
+        ObservabilityDestinationCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "observability.destination.updated")]
+        #pragma warning disable CS1591
+        ObservabilityDestinationUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "observability.destination.deleted")]
+        #pragma warning disable CS1591
+        ObservabilityDestinationDeleted,
         #pragma warning restore CS1591
     }
 }

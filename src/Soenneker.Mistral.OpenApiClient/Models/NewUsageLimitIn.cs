@@ -25,10 +25,10 @@ namespace Soenneker.Mistral.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>New monthly usage limit amount.</summary>
+        /// <summary>The monthly cap on what the organization is billed beyond its included usage.</summary>
         public int? Amount { get => _explicitNullValueAmount; set { _explicitNullValueAmount = value; AdditionalData?.Remove("amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount"); else _explicitNullProperties?.Remove("amount"); } }
         private int? _explicitNullValueAmount = default!;
-        /// <summary>Whether to remove the monthly usage limit.</summary>
+        /// <summary>Whether to remove the monthly cap.</summary>
         public bool? NoMonthlyLimit { get => _explicitNullValueNoMonthlyLimit; set { _explicitNullValueNoMonthlyLimit = value; AdditionalData?.Remove("no_monthly_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("no_monthly_limit"); else _explicitNullProperties?.Remove("no_monthly_limit"); } }
         private bool? _explicitNullValueNoMonthlyLimit = default!;
         /// <summary>

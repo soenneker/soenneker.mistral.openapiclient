@@ -6328,6 +6328,33 @@
             }
           },
           {
+            "name": "split",
+            "in": "query",
+            "description": "Only the records of this split: those whose label at \u0060split_path\u0060 equals it, as text.",
+            "schema": {
+              "title": "Split",
+              "maxLength": 256,
+              "minLength": 1,
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Only the records of this split: those whose label at \u0060split_path\u0060 equals it, as text."
+            }
+          },
+          {
+            "name": "split_path",
+            "in": "query",
+            "description": "Where the split label is read in each record: \u0060payload\u0060 or \u0060properties\u0060, then the nested keys, separated by dots. Only used with \u0060split\u0060.",
+            "schema": {
+              "title": "Split Path",
+              "maxLength": 512,
+              "type": "string",
+              "description": "Where the split label is read in each record: \u0060payload\u0060 or \u0060properties\u0060, then the nested keys, separated by dots. Only used with \u0060split\u0060.",
+              "default": "properties.split"
+            }
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -6410,7 +6437,8 @@
               }
             }
           }
-        }
+        },
+        "x-speakeasy-max-method-params": 5
       },
       "post": {
         "tags": [
@@ -20824,6 +20852,700 @@
         ]
       }
     },
+    "/v1/admin/spending-limits": {
+      "get": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "List Spending Limits",
+        "description": "List the organization\u0027s spending limits, each with its usage in the current window.\n\nThese limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its\nincluded usage is a different limit: \u0060/v1/admin/spend-limit\u0060.",
+        "operationId": "AdminListSpendingLimits",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "What the limit applies to: the organization, a workspace, a user group, a user or an API key.",
+            "schema": {
+              "title": "Scope",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/LimitScope"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "What the limit applies to: the organization, a workspace, a user group, a user or an API key."
+            }
+          },
+          {
+            "name": "subject_id",
+            "in": "query",
+            "description": "Needs a scope.",
+            "schema": {
+              "title": "Subject Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Needs a scope."
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page to return.",
+            "schema": {
+              "title": "Page",
+              "minimum": 1,
+              "type": "integer",
+              "description": "The page to return.",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "The most results on a page.",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "The most results on a page.",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitsOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Create Spending Limit",
+        "description": "Create a spending limit. A 409 names the limit the subject already has on that product and window.\n\nThese limits count all usage, the included usage too. The monthly cap on what the organization is billed beyond its\nincluded usage is a different limit: \u0060/v1/admin/spend-limit\u0060.",
+        "operationId": "AdminCreateSpendingLimit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminLimitIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitOut"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      }
+    },
+    "/v1/admin/spending-limits/applied": {
+      "get": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Get Applied Spending Limits",
+        "description": "The spending limits that hold a user, as requests are checked against them, with the user\u0027s usage.",
+        "operationId": "AdminGetAppliedSpendingLimits",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "query",
+            "description": "The user.",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "minLength": 1,
+              "type": "string",
+              "description": "The user."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppliedLimitsOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      }
+    },
+    "/v1/admin/spending-limits/{limitId}": {
+      "delete": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Delete Spending Limit",
+        "description": "Delete a spending limit.",
+        "operationId": "AdminDeleteSpendingLimit",
+        "parameters": [
+          {
+            "name": "limitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Limit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Get Spending Limit",
+        "description": "Get a spending limit with its usage in the current window.",
+        "operationId": "AdminGetSpendingLimit",
+        "parameters": [
+          {
+            "name": "limitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Limit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Update Spending Limit",
+        "description": "Change a spending limit\u0027s amount, or who gets its emails. To change its window, delete it and create another.",
+        "operationId": "AdminUpdateSpendingLimit",
+        "parameters": [
+          {
+            "name": "limitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Limit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminLimitUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      }
+    },
+    "/v1/admin/spending-limits/{limitId}/api-keys": {
+      "get": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Get Spending Limit Api Keys",
+        "description": "Each API key\u0027s usage of the default every API key gets, largest first.",
+        "operationId": "AdminGetSpendingLimitApiKeys",
+        "parameters": [
+          {
+            "name": "limitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Limit Id",
+              "type": "string"
+            }
+          },
+          {
+            "name": "api_key_id",
+            "in": "query",
+            "description": "Only these API keys.",
+            "schema": {
+              "title": "Api Key Id",
+              "maxItems": 100,
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "description": "Only these API keys."
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page to return.",
+            "schema": {
+              "title": "Page",
+              "minimum": 1,
+              "type": "integer",
+              "description": "The page to return.",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "The most results on a page.",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "The most results on a page.",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminApiKeysUsageOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      }
+    },
+    "/v1/admin/spending-limits/{limitId}/users": {
+      "get": {
+        "tags": [
+          "beta.admin.billing"
+        ],
+        "summary": "Get Spending Limit Users",
+        "description": "Each user\u0027s usage of the default every user gets, or of a group\u0027s allowance for each member, largest first.",
+        "operationId": "AdminGetSpendingLimitUsers",
+        "parameters": [
+          {
+            "name": "limitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Limit Id",
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "query",
+            "description": "Only these users.",
+            "schema": {
+              "title": "User Id",
+              "maxItems": 100,
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "description": "Only these users."
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page to return.",
+            "schema": {
+              "title": "Page",
+              "minimum": 1,
+              "type": "integer",
+              "description": "The page to return.",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "The most results on a page.",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "The most results on a page.",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUsersUsageOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLimitErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKey": []
+          }
+        ]
+      }
+    },
     "/v1/admin/users": {
       "get": {
         "tags": [
@@ -20838,7 +21560,11 @@
             "in": "query",
             "description": "Page number to return.",
             "schema": {
+              "examples": [
+                1
+              ],
               "title": "Page",
+              "maximum": 1000000,
               "exclusiveMinimum": 0,
               "type": "integer",
               "description": "Page number to return.",
@@ -20850,6 +21576,9 @@
             "in": "query",
             "description": "Maximum number of results per page.",
             "schema": {
+              "examples": [
+                25
+              ],
               "title": "Page Size",
               "maximum": 100,
               "exclusiveMinimum": 0,
@@ -21367,21 +22096,13 @@
         "operationId": "UsersApiAdminWorkspacesGetWorkspaces",
         "parameters": [
           {
-            "name": "is_archived",
-            "in": "query",
-            "description": "Whether to include archived Workspaces.",
-            "schema": {
-              "title": "Is Archived",
-              "type": "boolean",
-              "description": "Whether to include archived Workspaces.",
-              "default": false
-            }
-          },
-          {
             "name": "page",
             "in": "query",
             "description": "Page number to return.",
             "schema": {
+              "examples": [
+                1
+              ],
               "title": "Page",
               "maximum": 1000000,
               "exclusiveMinimum": 0,
@@ -21395,12 +22116,26 @@
             "in": "query",
             "description": "Maximum number of results per page.",
             "schema": {
+              "examples": [
+                25
+              ],
               "title": "Page Size",
               "maximum": 100,
               "exclusiveMinimum": 0,
               "type": "integer",
               "description": "Maximum number of results per page.",
               "default": 25
+            }
+          },
+          {
+            "name": "is_archived",
+            "in": "query",
+            "description": "Whether to include archived Workspaces.",
+            "schema": {
+              "title": "Is Archived",
+              "type": "boolean",
+              "description": "Whether to include archived Workspaces.",
+              "default": false
             }
           },
           {
@@ -21828,7 +22563,7 @@
           "beta.admin.billing"
         ],
         "summary": "Get Spend Limits",
-        "description": "Get usage, rate, and job limits for the Organization.",
+        "description": "Get the organization\u0027s monthly cap on what it is billed beyond its included usage, with this month\u0027s usage.\n\nThe spending limits on all usage (organization, workspace, user group, user, API key) are at\n\u0060/v1/admin/spending-limits\u0060.",
         "operationId": "UsersApiAdminSpendLimitsGetSpendLimits",
         "responses": {
           "200": {
@@ -21853,7 +22588,7 @@
           "beta.admin.billing"
         ],
         "summary": "Update Spend Limits",
-        "description": "Update the Organization usage limit.",
+        "description": "Set or remove the organization\u0027s monthly cap on what it is billed beyond its included usage.\n\nThe spending limits on all usage (organization, workspace, user group, user, API key) are at\n\u0060/v1/admin/spending-limits\u0060.",
         "operationId": "UsersApiAdminSpendLimitsUpdateSpendLimits",
         "requestBody": {
           "content": {
@@ -22121,7 +22856,11 @@
             "in": "query",
             "description": "Page number to return.",
             "schema": {
+              "examples": [
+                1
+              ],
               "title": "Page",
+              "maximum": 1000000,
               "exclusiveMinimum": 0,
               "type": "integer",
               "description": "Page number to return.",
@@ -22133,6 +22872,9 @@
             "in": "query",
             "description": "Maximum number of results per page.",
             "schema": {
+              "examples": [
+                25
+              ],
               "title": "Page Size",
               "maximum": 100,
               "exclusiveMinimum": 0,
@@ -22415,7 +23157,11 @@
             "in": "query",
             "description": "Page number to return.",
             "schema": {
+              "examples": [
+                1
+              ],
               "title": "Page",
+              "maximum": 1000000,
               "exclusiveMinimum": 0,
               "type": "integer",
               "description": "Page number to return.",
@@ -22427,6 +23173,9 @@
             "in": "query",
             "description": "Maximum number of results per page.",
             "schema": {
+              "examples": [
+                25
+              ],
               "title": "Page Size",
               "maximum": 100,
               "exclusiveMinimum": 0,
@@ -24563,6 +25312,11 @@
           },
           "moderation": {
             "title": "Moderation",
+            "type": "boolean",
+            "default": false
+          },
+          "embedding": {
+            "title": "Embedding",
             "type": "boolean",
             "default": false
           },
@@ -29540,7 +30294,7 @@
           },
           "language": {
             "title": "Language",
-            "pattern": "^\\w{2}$",
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
             "type": [
               "null",
               "string"
@@ -29722,7 +30476,7 @@
           },
           "language": {
             "title": "Language",
-            "pattern": "^\\w{2}$",
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
             "type": [
               "null",
               "string"
@@ -29814,7 +30568,7 @@
           },
           "language": {
             "title": "Language",
-            "pattern": "^\\w{2}$",
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
             "type": [
               "null",
               "string"
@@ -29975,6 +30729,8 @@
         "title": "RequestedServiceTier",
         "enum": [
           "auto",
+          "priority",
+          "fast",
           "standard_only"
         ],
         "type": "string",
@@ -29985,6 +30741,14 @@
             {
               "value": "auto",
               "name": "Auto"
+            },
+            {
+              "value": "priority",
+              "name": "Priority"
+            },
+            {
+              "value": "fast",
+              "name": "Fast"
             },
             {
               "value": "standard_only",
@@ -30777,6 +31541,27 @@
           },
           "confusion_matrix": {
             "$ref": "#/components/schemas/CategoricalStatisticsConfusionMatrix"
+          },
+          "expected_count": {
+            "title": "Expected Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "task_error_count": {
+            "title": "Task Error Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "scorer_error_count": {
+            "title": "Scorer Error Count",
+            "type": [
+              "null",
+              "integer"
+            ]
           }
         }
       },
@@ -31778,6 +32563,9 @@
             ],
             "format": "uuid"
           },
+          "dataset_query": {
+            "$ref": "#/components/schemas/EvaluationRunV2ResponseDatasetQuery"
+          },
           "evaluators": {
             "title": "Evaluators",
             "type": "array",
@@ -31928,6 +32716,9 @@
               "string"
             ],
             "format": "uuid"
+          },
+          "dataset_query": {
+            "$ref": "#/components/schemas/EvaluationRunV2ResponseDatasetQuery"
           },
           "evaluators": {
             "title": "Evaluators",
@@ -33273,6 +34064,20 @@
           },
           "direction": {
             "$ref": "#/components/schemas/GoalResultItemDirection"
+          },
+          "coverage": {
+            "title": "Coverage",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "min_coverage": {
+            "title": "Min Coverage",
+            "type": [
+              "null",
+              "number"
+            ]
           }
         }
       },
@@ -33317,6 +34122,13 @@
             "type": [
               "null",
               "string"
+            ]
+          },
+          "min_coverage": {
+            "title": "Min Coverage",
+            "type": [
+              "null",
+              "number"
             ]
           }
         }
@@ -33736,7 +34548,7 @@
             "type": "string"
           }
         },
-        "description": "A run evaluator goal on a metric the scorer did not return: it fails, with no number to show.\n\nKept out of \u0060\u0060results\u0060\u0060 so \u0060\u0060GoalResultItem.actual\u0060\u0060 stays a number for clients that require one."
+        "description": "A goal that fails with no number to show: a run evaluator goal on a metric the scorer did not return,\nor a goal whose statistic has no value and whose coverage is below its \u0060\u0060min_coverage\u0060\u0060.\n\nKept out of \u0060\u0060results\u0060\u0060 so \u0060\u0060GoalResultItem.actual\u0060\u0060 stays a number for clients that require one."
       },
       "ModerationDefinitionV1": {
         "title": "ModerationDefinitionV1",
@@ -33850,6 +34662,34 @@
             "title": "Count",
             "type": "integer",
             "default": 0
+          },
+          "expected_count": {
+            "title": "Expected Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "task_error_count": {
+            "title": "Task Error Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "scorer_error_count": {
+            "title": "Scorer Error Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "std_error": {
+            "title": "Std Error",
+            "type": [
+              "null",
+              "number"
+            ]
           }
         }
       },
@@ -33931,6 +34771,8 @@
           "PROJECT_NAME_ALREADY_EXISTS",
           "PIPELINE_CONFIG_NOT_FOUND",
           "PIPELINE_CONFIG_ALREADY_EXISTS",
+          "DESTINATION_NOT_FOUND",
+          "DESTINATION_ALREADY_EXISTS",
           "PIPELINE_NOT_FOUND",
           "PIPELINE_ALREADY_EXISTS",
           "SCORER_NOT_FOUND",
@@ -34125,6 +34967,14 @@
             {
               "value": "PIPELINE_CONFIG_ALREADY_EXISTS",
               "name": "PipelineConfigAlreadyExists"
+            },
+            {
+              "value": "DESTINATION_NOT_FOUND",
+              "name": "DestinationNotFound"
+            },
+            {
+              "value": "DESTINATION_ALREADY_EXISTS",
+              "name": "DestinationAlreadyExists"
             },
             {
               "value": "PIPELINE_NOT_FOUND",
@@ -34327,6 +35177,9 @@
           "objective_spec": {
             "$ref": "#/components/schemas/OptimizationDetailObjectiveSpecProperty"
           },
+          "config": {
+            "$ref": "#/components/schemas/OptimizationDetailConfigProperty"
+          },
           "outcome": {
             "$ref": "#/components/schemas/OptimizationDetailOutcomeProperty"
           },
@@ -34453,6 +35306,9 @@
           },
           "objective_spec": {
             "$ref": "#/components/schemas/OptimizationObjectiveSpecProperty"
+          },
+          "config": {
+            "$ref": "#/components/schemas/OptimizationConfigProperty"
           },
           "outcome": {
             "$ref": "#/components/schemas/OptimizationOutcomeProperty"
@@ -35541,6 +36397,27 @@
           "count": {
             "title": "Count",
             "type": "integer"
+          },
+          "expected_count": {
+            "title": "Expected Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "task_error_count": {
+            "title": "Task Error Count",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "scorer_error_count": {
+            "title": "Scorer Error Count",
+            "type": [
+              "null",
+              "integer"
+            ]
           }
         }
       },
@@ -35921,7 +36798,9 @@
           "connectors_count_limit_reached",
           "credentials_rejected",
           "server_unreachable",
-          "custom_connectors_disabled"
+          "custom_connectors_disabled",
+          "connector_in_another_workspace",
+          "connection_in_another_workspace"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -35943,6 +36822,14 @@
             {
               "value": "custom_connectors_disabled",
               "name": "CustomConnectorsDisabled"
+            },
+            {
+              "value": "connector_in_another_workspace",
+              "name": "ConnectorInAnotherWorkspace"
+            },
+            {
+              "value": "connection_in_another_workspace",
+              "name": "ConnectionInAnotherWorkspace"
             }
           ]
         }
@@ -37782,6 +38669,15 @@
               "null",
               "integer"
             ]
+          },
+          "worker_name": {
+            "title": "Worker Name",
+            "pattern": "^[A-Za-z0-9_-]{0,64}$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace\u0027s default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace."
           }
         }
       },
@@ -45938,7 +46834,8 @@
           "SUBMITTED",
           "SUBMISSION_FAILED",
           "TRIGGERED",
-          "TRIGGER_FAILED"
+          "TRIGGER_FAILED",
+          "SKIPPED"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -45960,6 +46857,10 @@
             {
               "value": "TRIGGER_FAILED",
               "name": "TriggerFailed"
+            },
+            {
+              "value": "SKIPPED",
+              "name": "Skipped"
             }
           ]
         }
@@ -45997,6 +46898,7 @@
           "microsoft",
           "ashby",
           "whatsapp",
+          "rootly",
           "custom"
         ],
         "type": "string",
@@ -46035,6 +46937,10 @@
             {
               "value": "whatsapp",
               "name": "Whatsapp"
+            },
+            {
+              "value": "rootly",
+              "name": "Rootly"
             },
             {
               "value": "custom",
@@ -47385,6 +48291,867 @@
             {
               "value": "vibe_audio_characters",
               "name": "VibeAudioCharacters"
+            }
+          ]
+        }
+      },
+      "ActorType": {
+        "title": "ActorType",
+        "enum": [
+          "HUMAN",
+          "API_KEY",
+          "ADMIN_API_KEY",
+          "SERVICE_ACCOUNT",
+          "OTHER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ActorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "HUMAN",
+              "name": "Human"
+            },
+            {
+              "value": "API_KEY",
+              "name": "ApiKey"
+            },
+            {
+              "value": "ADMIN_API_KEY",
+              "name": "AdminApiKey"
+            },
+            {
+              "value": "SERVICE_ACCOUNT",
+              "name": "ServiceAccount"
+            },
+            {
+              "value": "OTHER",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "AdminApiKeyUsageOut": {
+        "title": "AdminApiKeyUsageOut",
+        "required": [
+          "used",
+          "products",
+          "resets_at",
+          "held_by",
+          "api_key_id"
+        ],
+        "type": "object",
+        "properties": {
+          "api_key_id": {
+            "examples": [
+              "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "title": "Api Key Id",
+            "type": "string",
+            "description": "The API key."
+          },
+          "held_by": {
+            "$ref": "#/components/schemas/AdminApiKeyUsageOutHeldBy"
+          },
+          "products": {
+            "examples": [
+              [
+                "api",
+                "vibe_code"
+              ]
+            ],
+            "title": "Products",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The products \u0060used\u0060 counts."
+          },
+          "resets_at": {
+            "examples": [
+              null
+            ],
+            "title": "Resets At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When this window ends, for windows from first use.",
+            "format": "date-time"
+          },
+          "used": {
+            "examples": [
+              12.5
+            ],
+            "title": "Used",
+            "type": "number",
+            "description": "Spent in the current window, in the limit\u0027s currency."
+          }
+        }
+      },
+      "AdminApiKeysUsageOut": {
+        "title": "AdminApiKeysUsageOut",
+        "required": [
+          "api_keys",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "type": "object",
+        "properties": {
+          "api_keys": {
+            "title": "Api Keys",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminApiKeyUsageOut"
+            },
+            "description": "This page, largest spend first."
+          },
+          "page": {
+            "examples": [
+              1
+            ],
+            "title": "Page",
+            "type": "integer",
+            "description": "The page returned."
+          },
+          "page_size": {
+            "examples": [
+              25
+            ],
+            "title": "Page Size",
+            "type": "integer",
+            "description": "The most API keys on a page."
+          },
+          "total": {
+            "examples": [
+              1
+            ],
+            "title": "Total",
+            "type": "integer",
+            "description": "How many API keys spent in the window."
+          }
+        }
+      },
+      "AdminLimitErrorOut": {
+        "title": "AdminLimitErrorOut",
+        "required": [
+          "detail",
+          "error_code"
+        ],
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string",
+            "description": "What went wrong. The wording may change: rely on \u0060error_code\u0060."
+          },
+          "error_code": {
+            "description": "What went wrong, as a stable code.",
+            "examples": [
+              40006
+            ],
+            "$ref": "#/components/schemas/LimitErrorCode"
+          },
+          "limit_id": {
+            "title": "Limit Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "On a 409: the limit the subject already has on that product and window."
+          }
+        }
+      },
+      "AdminLimitIn": {
+        "title": "AdminLimitIn",
+        "required": [
+          "scope",
+          "period",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "amount": {
+            "examples": [
+              100
+            ],
+            "title": "Amount",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The limit, a whole amount in the organization\u0027s currency. \u0060null\u0060 exempts a user from the default and their groups\u0027 allowances, an API key from the default, or a group\u0027s members (\u0060per_member\u0060) from the default; an exemption is on \u0060all\u0060 usage with period \u0060none\u0060."
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/AdminLimitInAnchor"
+          },
+          "anchor_at": {
+            "examples": [
+              "2026-12-01T00:00:00Z"
+            ],
+            "title": "Anchor At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "With anchor \u0060start\u0060 only: when the first window starts. Left out: when the limit is saved.",
+            "format": "date-time"
+          },
+          "email_admins": {
+            "examples": [
+              true
+            ],
+            "title": "Email Admins",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the organization\u0027s admins (a workspace\u0027s admins, for a workspace limit) get an email at 90% and 100% of the limit. Left out: false for a user\u0027s limit and a group\u0027s allowance for each member, true for the others."
+          },
+          "email_user": {
+            "examples": [
+              true
+            ],
+            "title": "Email User",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the user gets an email at 90% and 100% of the limit. A user\u0027s limit and a group\u0027s allowance for each member only. Left out: true for those."
+          },
+          "group_kind": {
+            "$ref": "#/components/schemas/AdminLimitInGroupKind"
+          },
+          "period": {
+            "description": "The unit of the limit\u0027s window. \u0060none\u0060 is a fixed amount, counted from when it\u0027s saved and never reset.",
+            "examples": [
+              "month"
+            ],
+            "$ref": "#/components/schemas/LimitPeriod"
+          },
+          "period_count": {
+            "examples": [
+              1
+            ],
+            "title": "Period Count",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "How many periods a window lasts, for example 6 with \u0060hour\u0060 for six hours. Left out: 1. A fixed amount takes none."
+          },
+          "product": {
+            "description": "The usage the limit counts: \u0060api\u0060, \u0060vibe_code\u0060, or \u0060all\u0060 of it. The default every API key gets is on \u0060api\u0060 only.",
+            "default": "all",
+            "examples": [
+              "all"
+            ],
+            "$ref": "#/components/schemas/LimitProduct"
+          },
+          "scope": {
+            "description": "What the limit applies to: the organization, a workspace, a user group, a user or an API key.",
+            "examples": [
+              "user"
+            ],
+            "$ref": "#/components/schemas/LimitScope"
+          },
+          "subject_id": {
+            "examples": [
+              "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "title": "Subject Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The workspace, user group, user or API key the limit applies to. Left out for the organization, and for the default every user (scope \u0060user\u0060), or every API key (scope \u0060api_key\u0060), without a limit of their own gets."
+          }
+        }
+      },
+      "AdminLimitOut": {
+        "title": "AdminLimitOut",
+        "required": [
+          "id",
+          "scope",
+          "subject_id",
+          "group_kind",
+          "product",
+          "period",
+          "period_count",
+          "anchor",
+          "anchor_at",
+          "amount",
+          "currency",
+          "email_user",
+          "email_admins",
+          "used",
+          "resets_at",
+          "starts_at",
+          "set_by_actor_type",
+          "set_by_actor_metadata",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "amount": {
+            "examples": [
+              100
+            ],
+            "title": "Amount",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The limit, in \u0060currency\u0060. \u0060null\u0060 for an exemption."
+          },
+          "anchor": {
+            "description": "Where windows start.",
+            "examples": [
+              "calendar"
+            ],
+            "$ref": "#/components/schemas/LimitAnchor"
+          },
+          "anchor_at": {
+            "examples": [
+              null
+            ],
+            "title": "Anchor At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "With anchor \u0060start\u0060: when windows start.",
+            "format": "date-time"
+          },
+          "currency": {
+            "description": "The limit\u0027s currency.",
+            "examples": [
+              "EUR"
+            ],
+            "$ref": "#/components/schemas/Currency"
+          },
+          "email_admins": {
+            "examples": [
+              true
+            ],
+            "title": "Email Admins",
+            "type": "boolean",
+            "description": "Whether the admins get the limit\u0027s emails."
+          },
+          "email_user": {
+            "examples": [
+              false
+            ],
+            "title": "Email User",
+            "type": "boolean",
+            "description": "Whether the user gets the limit\u0027s emails."
+          },
+          "group_kind": {
+            "$ref": "#/components/schemas/AdminLimitOutGroupKind"
+          },
+          "id": {
+            "examples": [
+              "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "title": "Id",
+            "type": "string",
+            "description": "The limit\u0027s ID."
+          },
+          "period": {
+            "description": "The unit of the limit\u0027s window.",
+            "examples": [
+              "month"
+            ],
+            "$ref": "#/components/schemas/LimitPeriod"
+          },
+          "period_count": {
+            "examples": [
+              1
+            ],
+            "title": "Period Count",
+            "type": "integer",
+            "description": "How many periods a window lasts."
+          },
+          "product": {
+            "description": "The usage the limit counts.",
+            "examples": [
+              "api"
+            ],
+            "$ref": "#/components/schemas/LimitProduct"
+          },
+          "resets_at": {
+            "examples": [
+              "2026-12-01T00:00:00Z"
+            ],
+            "title": "Resets At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the current window ends. \u0060null\u0060 for a fixed amount, which never resets, and for windows from first use that aren\u0027t one subject\u0027s.",
+            "format": "date-time"
+          },
+          "scope": {
+            "description": "What the limit applies to: the organization, a workspace, a user group, a user or an API key.",
+            "examples": [
+              "workspace"
+            ],
+            "$ref": "#/components/schemas/LimitScope"
+          },
+          "set_by_actor_metadata": {
+            "$ref": "#/components/schemas/AdminLimitOutSetByActorMetadataProperty"
+          },
+          "set_by_actor_type": {
+            "description": "Who last saved the limit.",
+            "examples": [
+              "HUMAN"
+            ],
+            "$ref": "#/components/schemas/ActorType"
+          },
+          "starts_at": {
+            "examples": [
+              "2026-11-19T10:00:00Z"
+            ],
+            "title": "Starts At",
+            "type": "string",
+            "description": "When the limit was saved: spend from before may not count toward it.",
+            "format": "date-time"
+          },
+          "subject_id": {
+            "examples": [
+              "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "title": "Subject Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The workspace, user group, user or API key the limit applies to. Left out for the organization, and for the default every user (scope \u0060user\u0060), or every API key (scope \u0060api_key\u0060), without a limit of their own gets."
+          },
+          "updated_at": {
+            "examples": [
+              "2026-11-19T10:00:00Z"
+            ],
+            "title": "Updated At",
+            "type": "string",
+            "description": "When the limit was last saved.",
+            "format": "date-time"
+          },
+          "used": {
+            "examples": [
+              42.17
+            ],
+            "title": "Used",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Spent in the current window, in \u0060currency\u0060. \u0060null\u0060 when each user or key is counted on their own (the defaults, a group\u0027s allowance for each member) and for an exemption."
+          }
+        }
+      },
+      "AdminLimitUpdateIn": {
+        "title": "AdminLimitUpdateIn",
+        "type": "object",
+        "properties": {
+          "amount": {
+            "examples": [
+              200
+            ],
+            "title": "Amount",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The new limit, a whole amount in the limit\u0027s currency. Left out: unchanged. An exemption has no amount to change: delete it, then create a limit."
+          },
+          "email_admins": {
+            "examples": [
+              true
+            ],
+            "title": "Email Admins",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Left out: unchanged."
+          },
+          "email_user": {
+            "examples": [
+              false
+            ],
+            "title": "Email User",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Left out: unchanged."
+          }
+        }
+      },
+      "AdminLimitsOut": {
+        "title": "AdminLimitsOut",
+        "required": [
+          "limits",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "type": "object",
+        "properties": {
+          "limits": {
+            "title": "Limits",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminLimitOut"
+            },
+            "description": "The limits on this page."
+          },
+          "page": {
+            "examples": [
+              1
+            ],
+            "title": "Page",
+            "type": "integer",
+            "description": "The page returned."
+          },
+          "page_size": {
+            "examples": [
+              25
+            ],
+            "title": "Page Size",
+            "type": "integer",
+            "description": "The most limits on a page."
+          },
+          "total": {
+            "examples": [
+              1
+            ],
+            "title": "Total",
+            "type": "integer",
+            "description": "How many limits match the request."
+          }
+        }
+      },
+      "AdminUserUsageOut": {
+        "title": "AdminUserUsageOut",
+        "required": [
+          "used",
+          "products",
+          "resets_at",
+          "held_by",
+          "user_id"
+        ],
+        "type": "object",
+        "properties": {
+          "held_by": {
+            "$ref": "#/components/schemas/AdminApiKeyUsageOutHeldBy"
+          },
+          "products": {
+            "examples": [
+              [
+                "api",
+                "vibe_code"
+              ]
+            ],
+            "title": "Products",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The products \u0060used\u0060 counts."
+          },
+          "resets_at": {
+            "examples": [
+              null
+            ],
+            "title": "Resets At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When this window ends, for windows from first use.",
+            "format": "date-time"
+          },
+          "used": {
+            "examples": [
+              12.5
+            ],
+            "title": "Used",
+            "type": "number",
+            "description": "Spent in the current window, in the limit\u0027s currency."
+          },
+          "user_id": {
+            "examples": [
+              "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "title": "User Id",
+            "type": "string",
+            "description": "The user."
+          }
+        }
+      },
+      "AdminUsersUsageOut": {
+        "title": "AdminUsersUsageOut",
+        "required": [
+          "users",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "type": "object",
+        "properties": {
+          "page": {
+            "examples": [
+              1
+            ],
+            "title": "Page",
+            "type": "integer",
+            "description": "The page returned."
+          },
+          "page_size": {
+            "examples": [
+              25
+            ],
+            "title": "Page Size",
+            "type": "integer",
+            "description": "The most users on a page."
+          },
+          "total": {
+            "examples": [
+              1
+            ],
+            "title": "Total",
+            "type": "integer",
+            "description": "How many users spent in the window."
+          },
+          "users": {
+            "title": "Users",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserUsageOut"
+            },
+            "description": "This page, largest spend first."
+          }
+        }
+      },
+      "AppliedLimitsOut": {
+        "title": "AppliedLimitsOut",
+        "required": [
+          "limits"
+        ],
+        "type": "object",
+        "properties": {
+          "limits": {
+            "title": "Limits",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminLimitOut"
+            },
+            "description": "The limits that hold the user, with the user\u0027s own usage: their own limits (or exemption), else their groups\u0027 allowances for each member, else the default every user gets, window by window."
+          }
+        }
+      },
+      "Currency": {
+        "title": "Currency",
+        "enum": [
+          "EUR",
+          "USD"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "Currency",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "EUR",
+              "name": "Eur"
+            },
+            {
+              "value": "USD",
+              "name": "Usd"
+            }
+          ]
+        }
+      },
+      "GroupLimitKind": {
+        "title": "GroupLimitKind",
+        "enum": [
+          "pool",
+          "per_member"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GroupLimitKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pool",
+              "name": "Pool"
+            },
+            {
+              "value": "per_member",
+              "name": "PerMember"
+            }
+          ]
+        }
+      },
+      "LimitAnchor": {
+        "title": "LimitAnchor",
+        "enum": [
+          "calendar",
+          "start",
+          "first_use"
+        ],
+        "type": "string",
+        "description": "Where a limit\u0027s windows are counted from.",
+        "x-ms-enum": {
+          "name": "LimitAnchor",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "calendar",
+              "name": "Calendar"
+            },
+            {
+              "value": "start",
+              "name": "Start"
+            },
+            {
+              "value": "first_use",
+              "name": "FirstUse"
+            }
+          ]
+        }
+      },
+      "LimitErrorCode": {
+        "title": "LimitErrorCode",
+        "enum": [
+          40001,
+          40002,
+          40003,
+          40004,
+          40005,
+          40006,
+          40007,
+          40008,
+          40009,
+          40010,
+          40011,
+          40012,
+          40020,
+          40021,
+          40030,
+          40031
+        ],
+        "type": "integer",
+        "description": "What the Admin API\u0027s \u0060error_code\u0060 says went wrong, so a script can rely on it when the message changes.\n\nBilling\u0027s own range on \u0060/v1/admin\u0060, apart from Dashboard\u0027s \u0060ErrorCode\u0060. Never reuse or renumber one."
+      },
+      "LimitPeriod": {
+        "title": "LimitPeriod",
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "month",
+          "year",
+          "none"
+        ],
+        "type": "string",
+        "description": "The unit of a limit\u0027s window, in UTC: the window is period_count of them (six hours are hour\u00D76, a quarter\nmonth\u00D73).",
+        "x-ms-enum": {
+          "name": "LimitPeriod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "hour",
+              "name": "Hour"
+            },
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            },
+            {
+              "value": "year",
+              "name": "Year"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
+      "LimitProduct": {
+        "title": "LimitProduct",
+        "enum": [
+          "all",
+          "api",
+          "vibe_code"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LimitProduct",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "api",
+              "name": "Api"
+            },
+            {
+              "value": "vibe_code",
+              "name": "VibeCode"
+            }
+          ]
+        }
+      },
+      "LimitScope": {
+        "title": "LimitScope",
+        "enum": [
+          "org",
+          "workspace",
+          "user_group",
+          "user",
+          "api_key"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LimitScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "org",
+              "name": "Org"
+            },
+            {
+              "value": "workspace",
+              "name": "Workspace"
+            },
+            {
+              "value": "user_group",
+              "name": "UserGroup"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "api_key",
+              "name": "ApiKey"
             }
           ]
         }
@@ -49478,12 +51245,12 @@
           "amount": {
             "title": "Amount",
             "type": "integer",
-            "description": "New monthly usage limit amount."
+            "description": "The monthly cap on what the organization is billed beyond its included usage."
           },
           "no_monthly_limit": {
             "title": "No Monthly Limit",
             "type": "boolean",
-            "description": "Whether to remove the monthly usage limit.",
+            "description": "Whether to remove the monthly cap.",
             "default": false
           }
         }
@@ -49882,49 +51649,13 @@
           }
         }
       },
-      "ActorType": {
-        "title": "ActorType",
-        "enum": [
-          "HUMAN",
-          "API_KEY",
-          "ADMIN_API_KEY",
-          "SERVICE_ACCOUNT",
-          "OTHER"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ActorType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "HUMAN",
-              "name": "Human"
-            },
-            {
-              "value": "API_KEY",
-              "name": "ApiKey"
-            },
-            {
-              "value": "ADMIN_API_KEY",
-              "name": "AdminApiKey"
-            },
-            {
-              "value": "SERVICE_ACCOUNT",
-              "name": "ServiceAccount"
-            },
-            {
-              "value": "OTHER",
-              "name": "Other"
-            }
-          ]
-        }
-      },
       "TargetType": {
         "title": "TargetType",
         "enum": [
           "USER",
           "USER_GROUP",
           "ORGANIZATION",
+          "ENTERPRISE_ACCOUNT",
           "WORKSPACE",
           "API_KEY",
           "ADMIN_API_KEY",
@@ -49977,7 +51708,8 @@
           "SERVICE",
           "TRUSTED_ISSUER",
           "WORKFLOW",
-          "SCHEDULE"
+          "SCHEDULE",
+          "OBSERVABILITY_DESTINATION"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -49995,6 +51727,10 @@
             {
               "value": "ORGANIZATION",
               "name": "Organization"
+            },
+            {
+              "value": "ENTERPRISE_ACCOUNT",
+              "name": "EnterpriseAccount"
             },
             {
               "value": "WORKSPACE",
@@ -50207,6 +51943,10 @@
             {
               "value": "SCHEDULE",
               "name": "Schedule"
+            },
+            {
+              "value": "OBSERVABILITY_DESTINATION",
+              "name": "ObservabilityDestination"
             }
           ]
         }
@@ -51610,6 +53350,8 @@
           "user_group.workspace.provision",
           "user_group.workspace.deprovision",
           "user_group.workspace.update",
+          "enterprise_account.user.added",
+          "enterprise_account.user.removed",
           "billing.information.updated",
           "billing.payment_method.added",
           "billing.payment_method.removed",
@@ -51657,6 +53399,7 @@
           "api_key.create",
           "api_key.rotate",
           "api_key.delete",
+          "api_key.expiration.update",
           "api_key_policy.update",
           "secret_store.entry.create",
           "secret_store.entry.update",
@@ -51842,7 +53585,10 @@
           "workflow.managed_deployment.deleted",
           "workflow.managed_deployment.credential.provisioned",
           "workflow.managed_deployment.credential.revoked",
-          "workflow.managed_deployment.status.changed"
+          "workflow.managed_deployment.status.changed",
+          "observability.destination.created",
+          "observability.destination.updated",
+          "observability.destination.deleted"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -52050,6 +53796,14 @@
               "name": "UserGroupWorkspaceUpdate"
             },
             {
+              "value": "enterprise_account.user.added",
+              "name": "EnterpriseAccountUserAdded"
+            },
+            {
+              "value": "enterprise_account.user.removed",
+              "name": "EnterpriseAccountUserRemoved"
+            },
+            {
               "value": "billing.information.updated",
               "name": "BillingInformationUpdated"
             },
@@ -52236,6 +53990,10 @@
             {
               "value": "api_key.delete",
               "name": "ApiKeyDelete"
+            },
+            {
+              "value": "api_key.expiration.update",
+              "name": "ApiKeyExpirationUpdate"
             },
             {
               "value": "api_key_policy.update",
@@ -52980,6 +54738,18 @@
             {
               "value": "workflow.managed_deployment.status.changed",
               "name": "WorkflowManagedDeploymentStatusChanged"
+            },
+            {
+              "value": "observability.destination.created",
+              "name": "ObservabilityDestinationCreated"
+            },
+            {
+              "value": "observability.destination.updated",
+              "name": "ObservabilityDestinationUpdated"
+            },
+            {
+              "value": "observability.destination.deleted",
+              "name": "ObservabilityDestinationDeleted"
             }
           ]
         }
@@ -61117,7 +62887,7 @@
             "type": "null"
           }
         ],
-        "description": "Determines whether to serve the request using priority or standard capacity."
+        "description": "Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto."
       },
       "AggregationRowMetricValue": {
         "title": "Metric Value",
@@ -61220,6 +62990,13 @@
               "null",
               "string"
             ]
+          },
+          "min_coverage": {
+            "title": "Min Coverage",
+            "type": [
+              "null",
+              "number"
+            ]
           }
         },
         "x-client-original-nullable-union": {
@@ -61271,6 +63048,53 @@
               "type": "null"
             }
           ]
+        }
+      },
+      "DatasetQuerySplitComposed": {
+        "title": "DatasetQuerySplit",
+        "required": [
+          "key"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "key": {
+            "title": "Key",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The split the selected records carry as their label, e.g. \u0060test\u0060."
+          },
+          "path": {
+            "title": "Path",
+            "maxLength": 512,
+            "type": "string",
+            "description": "Where the label is read in each record: \u0060payload\u0060 or \u0060properties\u0060, then the nested keys.",
+            "default": "properties.split"
+          },
+          "record_count": {
+            "title": "Record Count",
+            "minimum": 0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Records in the split when the run started. Set by the server."
+          }
+        },
+        "description": "Split selection: the records whose label at \u0060split.path\u0060 equals \u0060split.key\u0060.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DatasetQuerySplit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Split selection: the records whose label at \u0060split.path\u0060 equals \u0060split.key\u0060."
         }
       },
       "DisplaySpecFormat": {
@@ -61636,6 +63460,70 @@
       },
       "EvaluationRunRunScoreV2Value": {},
       "EvaluationRunScoreV2Value": {},
+      "EvaluationRunV2ResponseDatasetQuery": {
+        "title": "DatasetQuery",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "offset": {
+            "title": "Offset",
+            "minimum": 0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Range selection: index of the first record, in the order the dataset lists its records (within the split when there is one)."
+          },
+          "limit": {
+            "title": "Limit",
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Range selection: most records selected from \u0060offset\u0060. Null means up to the end of the dataset."
+          },
+          "record_ids": {
+            "title": "Record Ids",
+            "maxItems": 10000,
+            "minItems": 1,
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Record selection: the dataset records the run evaluated, in the order it evaluated them."
+          },
+          "split": {
+            "$ref": "#/components/schemas/DatasetQuerySplitComposed"
+          },
+          "dataset_record_count": {
+            "title": "Dataset Record Count",
+            "minimum": 0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Range or split selection: records in the dataset when the run started. Set by the server."
+          }
+        },
+        "description": "The part of its dataset a run evaluated: a \u0060split\u0060, a range (\u0060offset\u0060, \u0060limit\u0060), both (a range\nwithin the split), or a list of \u0060record_ids\u0060.\n\nNull on a run that covers the whole dataset, or that has no dataset.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DatasetQuery"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "EvaluationRunV2ResponseSystem": {
         "title": "SystemV2",
         "required": [
@@ -61817,6 +63705,8 @@
             "f1": "#/components/schemas/ClassificationStatisticSpec",
             "max": "#/components/schemas/SimpleNumericStatisticSpec",
             "min": "#/components/schemas/SimpleNumericStatisticSpec",
+            "pass_at": "#/components/schemas/PassStatisticSpec",
+            "pass_k": "#/components/schemas/PassStatisticSpec",
             "percentile": "#/components/schemas/PercentileStatisticSpec",
             "precision": "#/components/schemas/ClassificationStatisticSpec",
             "recall": "#/components/schemas/ClassificationStatisticSpec",
@@ -61836,7 +63726,9 @@
             "percentile": "#/components/schemas/EvaluatorV2StatisticsItemOneOf2Variant",
             "precision": "#/components/schemas/EvaluatorV2StatisticsItemClassificationStatisticSpec",
             "recall": "#/components/schemas/EvaluatorV2StatisticsItemClassificationStatisticSpec",
-            "f1": "#/components/schemas/EvaluatorV2StatisticsItemClassificationStatisticSpec"
+            "f1": "#/components/schemas/EvaluatorV2StatisticsItemClassificationStatisticSpec",
+            "pass_at": "#/components/schemas/EvaluatorV2StatisticsItemPassStatisticSpec",
+            "pass_k": "#/components/schemas/EvaluatorV2StatisticsItemPassStatisticSpec"
           }
         },
         "x-client-original-tagged-union": {
@@ -61849,6 +63741,9 @@
             },
             {
               "$ref": "#/components/schemas/ClassificationStatisticSpec"
+            },
+            {
+              "$ref": "#/components/schemas/PassStatisticSpec"
             }
           ],
           "x-client-original-discriminator": {
@@ -61859,6 +63754,8 @@
               "f1": "#/components/schemas/ClassificationStatisticSpec",
               "max": "#/components/schemas/SimpleNumericStatisticSpec",
               "min": "#/components/schemas/SimpleNumericStatisticSpec",
+              "pass_at": "#/components/schemas/PassStatisticSpec",
+              "pass_k": "#/components/schemas/PassStatisticSpec",
               "percentile": "#/components/schemas/PercentileStatisticSpec",
               "precision": "#/components/schemas/ClassificationStatisticSpec",
               "recall": "#/components/schemas/ClassificationStatisticSpec",
@@ -61878,7 +63775,9 @@
               "percentile": "#/components/schemas/EvaluatorV2StatisticsItemOneOf2",
               "precision": "#/components/schemas/ClassificationStatisticSpec",
               "recall": "#/components/schemas/ClassificationStatisticSpec",
-              "f1": "#/components/schemas/ClassificationStatisticSpec"
+              "f1": "#/components/schemas/ClassificationStatisticSpec",
+              "pass_at": "#/components/schemas/PassStatisticSpec",
+              "pass_k": "#/components/schemas/PassStatisticSpec"
             }
           }
         },
@@ -62074,6 +63973,10 @@
             }
           ]
         }
+      },
+      "PassStatisticSpecThreshold": {
+        "type": "number",
+        "title": "Threshold"
       },
       "PercentileStatisticSpecPercentile": {
         "type": "number",
@@ -68045,6 +69948,118 @@
           "description": "Aggregates over the complete filtered result set when requested."
         }
       },
+      "AdminApiKeyUsageOutHeldBy": {
+        "title": "AdminHeldByOut",
+        "required": [
+          "limit_id",
+          "scope",
+          "amount",
+          "used"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "amount": {
+            "examples": [
+              500
+            ],
+            "title": "Amount",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "\u0060null\u0060 for an exemption."
+          },
+          "limit_id": {
+            "examples": [
+              "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "title": "Limit Id",
+            "type": "string",
+            "description": "The limit that holds the user or key instead."
+          },
+          "scope": {
+            "description": "\u0060user\u0060, \u0060api_key\u0060 or \u0060user_group\u0060.",
+            "examples": [
+              "user"
+            ],
+            "$ref": "#/components/schemas/LimitScope"
+          },
+          "used": {
+            "examples": [
+              12.5
+            ],
+            "title": "Used",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "What it counts for the user or key in its window, in its currency."
+          }
+        },
+        "examples": [
+          null
+        ],
+        "description": "For the default: the limit that holds this user or key instead of it, when one does.",
+        "x-client-original-nullable-union": {
+          "examples": [
+            null
+          ],
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/AdminHeldByOut"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For the default: the limit that holds this user or key instead of it, when one does."
+        }
+      },
+      "AdminLimitInAnchor": {
+        "examples": [
+          "calendar"
+        ],
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/LimitAnchor"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Where windows start: \u0060calendar\u0060 (on the hour, at midnight, on Monday, on the 1st, on January 1, in UTC), \u0060start\u0060 (from \u0060anchor_at\u0060), or \u0060first_use\u0060 (each subject\u0027s first spend after its last window ended). Left out: \u0060calendar\u0060."
+      },
+      "AdminLimitInGroupKind": {
+        "examples": [
+          "per_member"
+        ],
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/GroupLimitKind"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "User group limits only: \u0060pool\u0060 when the members share the limit, \u0060per_member\u0060 when each member gets it."
+      },
+      "AdminLimitOutGroupKind": {
+        "examples": [
+          null
+        ],
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/GroupLimitKind"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "User group limits only."
+      },
       "AdminOrganizationMemberOutStatus": {
         "examples": [
           "active"
@@ -72016,6 +74031,14 @@
         ],
         "additionalProperties": {}
       },
+      "OptimizationDetailConfigProperty": {
+        "title": "Config",
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": {}
+      },
       "OptimizationDetailOutcomeProperty": {
         "title": "Outcome",
         "type": [
@@ -72026,6 +74049,14 @@
       },
       "OptimizationObjectiveSpecProperty": {
         "title": "Objective Spec",
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": {}
+      },
+      "OptimizationConfigProperty": {
+        "title": "Config",
         "type": [
           "null",
           "object"
@@ -72491,6 +74522,19 @@
       "SearchChunkResponseMetadataProperty": {
         "title": "Metadata",
         "type": "object"
+      },
+      "AdminLimitOutSetByActorMetadataProperty": {
+        "examples": [
+          {
+            "user_uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+        ],
+        "title": "Set By Actor Metadata",
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Who last saved the limit: their IDs."
       },
       "OrganizationUsersCreateOutEmailToUserIdProperty": {
         "title": "Email To User Id",
@@ -76069,6 +78113,28 @@
           ]
         }
       },
+      "PassStatisticSpecKind": {
+        "title": "Kind",
+        "enum": [
+          "pass_at",
+          "pass_k"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PassStatisticSpecKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pass_at",
+              "name": "PassAt"
+            },
+            {
+              "value": "pass_k",
+              "name": "PassK"
+            }
+          ]
+        }
+      },
       "ScalarType": {
         "title": "Type",
         "enum": [
@@ -76269,6 +78335,38 @@
             }
           ]
         }
+      },
+      "OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod": {
+        "title": "Token Endpoint Auth Method",
+        "description": "How the client secret is sent to the token endpoint: in the request body (client_secret_post) or in an HTTP Basic header (client_secret_basic). Defaults to client_secret_post.",
+        "anyOf": [
+          {
+            "title": "Token Endpoint Auth Method",
+            "enum": [
+              "client_secret_post",
+              "client_secret_basic"
+            ],
+            "type": "string",
+            "description": "How the client secret is sent to the token endpoint: in the request body (client_secret_post) or in an HTTP Basic header (client_secret_basic). Defaults to client_secret_post.",
+            "x-ms-enum": {
+              "name": "OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "client_secret_post",
+                  "name": "ClientSecretPost"
+                },
+                {
+                  "value": "client_secret_basic",
+                  "name": "ClientSecretBasic"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "ClientCredentialsGrantType": {
         "title": "Grant Type",
@@ -86654,7 +88752,7 @@
               },
               "audio_language": {
                 "title": "Audio Language",
-                "pattern": "^\\w{2}$",
+                "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
                 "type": "string"
               }
             },
@@ -86747,7 +88845,7 @@
               },
               "language": {
                 "title": "Language",
-                "pattern": "^\\w{2}$",
+                "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
                 "type": [
                   "null",
                   "string"
@@ -87434,6 +89532,40 @@
               }
             },
             "description": "A classification metric (\u0060\u0060precision\u0060\u0060/\u0060\u0060recall\u0060\u0060/\u0060\u0060f1\u0060\u0060) over \u0060\u0060(expected, predicted)\u0060\u0060 pairs.\n\nThe predicted label is the score \u0060\u0060value\u0060\u0060; the expected label is read from the score \u0060\u0060metadata\u0060\u0060\nunder \u0060\u0060expected_key\u0060\u0060 (default \u0060\u0060\u0022expected\u0022\u0060\u0060). Provide **exactly one** of \u0060\u0060positive_label\u0060\u0060 (a\nbinary metric scored against that one class) or \u0060\u0060average\u0060\u0060 (a multi-class averaging scheme).\n\n\u0060\u0060labels\u0060\u0060 pins the class universe so filtered views keep a stable, comparable denominator."
+          }
+        ]
+      },
+      "EvaluatorV2StatisticsItemPassStatisticSpec": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EvaluatorV2StatisticsItem"
+          },
+          {
+            "title": "PassStatisticSpec",
+            "required": [
+              "kind",
+              "threshold"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/PassStatisticSpecKind"
+              },
+              "k": {
+                "title": "K",
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "threshold": {
+                "$ref": "#/components/schemas/PassStatisticSpecThreshold"
+              },
+              "goal": {
+                "$ref": "#/components/schemas/ClassificationStatisticSpecGoal"
+              }
+            },
+            "description": "A pass statistic over the generations of each output record (\u0060\u0060pass_at\u0060\u0060 = pass@k,\n\u0060\u0060pass_k\u0060\u0060 = pass^k).\n\nA pass statistic counts GENERATIONS, not scores (the recompute path carries each score\u0027s\n\u0060\u0060output_record_id\u0060\u0060 and its generation id). A generation scored several times\n(\u0060\u0060num_scores \u003E 1\u0060\u0060) takes the mean of its successful numeric scores and passes when that mean is\n\u0060\u0060\u003E= threshold\u0060\u0060. With \u0060\u0060n\u0060\u0060 generations that have a successful score and \u0060\u0060c\u0060\u0060 passing ones on\none record, \u0060\u0060pass_at\u0060\u0060 contributes \u0060\u00601 - C(n-c, k)/C(n, k)\u0060\u0060 and \u0060\u0060pass_k\u0060\u0060 contributes\n\u0060\u0060C(c, k)/C(n, k)\u0060\u0060 (the unbiased Codex / tau-bench estimators; with \u0060\u0060n = k\u0060\u0060 they reduce to\n\u0022any passed\u0022 / \u0022all passed\u0022). Records with \u0060\u0060n \u0026lt; k\u0060\u0060 are excluded, so a record with an errored\ngeneration (no successful score) drops out when \u0060\u0060k = num_generations\u0060\u0060. The value is the mean\nover the included records, with \u0060\u0060sample_count\u0060\u0060 = their number (\u0060\u0060None\u0060\u0060 when none).\n\n\u0060\u0060k\u0060\u0060 must be an explicit integer \u003E= 1: the SDKs resolve \u0060\u0060k=None\u0060\u0060 (the run\u0027s\n\u0060\u0060num_generations\u0060\u0060) before the declaration reaches the backend."
           }
         ]
       },
@@ -98178,6 +100310,9 @@
               },
               "oauth2_server_metadata": {
                 "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+              },
+              "token_endpoint_auth_method": {
+                "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
               }
             },
             "required": [
@@ -98308,6 +100443,9 @@
               },
               "oauth2_server_metadata": {
                 "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+              },
+              "token_endpoint_auth_method": {
+                "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
               }
             },
             "required": [
@@ -98438,6 +100576,9 @@
               },
               "oauth2_server_metadata": {
                 "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+              },
+              "token_endpoint_auth_method": {
+                "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
               }
             },
             "required": [
@@ -98568,6 +100709,9 @@
               },
               "oauth2_server_metadata": {
                 "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+              },
+              "token_endpoint_auth_method": {
+                "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
               }
             },
             "required": [
@@ -102259,7 +104403,7 @@
         },
         "audio_language": {
           "title": "Audio Language",
-          "pattern": "^\\w{2}$",
+          "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
           "type": "string"
         }
       },
@@ -102343,7 +104487,7 @@
         },
         "language": {
           "title": "Language",
-          "pattern": "^\\w{2}$",
+          "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
           "type": [
             "null",
             "string"
@@ -102612,6 +104756,90 @@
         }
       },
       "description": "Source-agnostic counts for a completed dataset import."
+    },
+    "DatasetQuery": {
+      "title": "DatasetQuery",
+      "type": "object",
+      "properties": {
+        "offset": {
+          "title": "Offset",
+          "minimum": 0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Range selection: index of the first record, in the order the dataset lists its records (within the split when there is one)."
+        },
+        "limit": {
+          "title": "Limit",
+          "minimum": 1,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Range selection: most records selected from \u0060offset\u0060. Null means up to the end of the dataset."
+        },
+        "record_ids": {
+          "title": "Record Ids",
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Record selection: the dataset records the run evaluated, in the order it evaluated them."
+        },
+        "split": {
+          "$ref": "#/components/schemas/DatasetQuerySplitComposed"
+        },
+        "dataset_record_count": {
+          "title": "Dataset Record Count",
+          "minimum": 0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Range or split selection: records in the dataset when the run started. Set by the server."
+        }
+      },
+      "description": "The part of its dataset a run evaluated: a \u0060split\u0060, a range (\u0060offset\u0060, \u0060limit\u0060), both (a range\nwithin the split), or a list of \u0060record_ids\u0060.\n\nNull on a run that covers the whole dataset, or that has no dataset."
+    },
+    "DatasetQuerySplit": {
+      "title": "DatasetQuerySplit",
+      "required": [
+        "key"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "title": "Key",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string",
+          "description": "The split the selected records carry as their label, e.g. \u0060test\u0060."
+        },
+        "path": {
+          "title": "Path",
+          "maxLength": 512,
+          "type": "string",
+          "description": "Where the label is read in each record: \u0060payload\u0060 or \u0060properties\u0060, then the nested keys.",
+          "default": "properties.split"
+        },
+        "record_count": {
+          "title": "Record Count",
+          "minimum": 0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Records in the split when the run started. Set by the server."
+        }
+      },
+      "description": "The split a run evaluated: the records whose label at \u0060path\u0060 equals \u0060key\u0060."
     },
     "DatasetRecordPayload": {
       "title": "DatasetRecordPayload",
@@ -103059,6 +105287,33 @@
           "readOnly": true
         }
       }
+    },
+    "PassStatisticSpec": {
+      "title": "PassStatisticSpec",
+      "required": [
+        "kind",
+        "threshold"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/PassStatisticSpecKind"
+        },
+        "k": {
+          "title": "K",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "threshold": {
+          "$ref": "#/components/schemas/PassStatisticSpecThreshold"
+        },
+        "goal": {
+          "$ref": "#/components/schemas/ClassificationStatisticSpecGoal"
+        }
+      },
+      "description": "A pass statistic over the generations of each output record (\u0060\u0060pass_at\u0060\u0060 = pass@k,\n\u0060\u0060pass_k\u0060\u0060 = pass^k).\n\nA pass statistic counts GENERATIONS, not scores (the recompute path carries each score\u0027s\n\u0060\u0060output_record_id\u0060\u0060 and its generation id). A generation scored several times\n(\u0060\u0060num_scores \u003E 1\u0060\u0060) takes the mean of its successful numeric scores and passes when that mean is\n\u0060\u0060\u003E= threshold\u0060\u0060. With \u0060\u0060n\u0060\u0060 generations that have a successful score and \u0060\u0060c\u0060\u0060 passing ones on\none record, \u0060\u0060pass_at\u0060\u0060 contributes \u0060\u00601 - C(n-c, k)/C(n, k)\u0060\u0060 and \u0060\u0060pass_k\u0060\u0060 contributes\n\u0060\u0060C(c, k)/C(n, k)\u0060\u0060 (the unbiased Codex / tau-bench estimators; with \u0060\u0060n = k\u0060\u0060 they reduce to\n\u0022any passed\u0022 / \u0022all passed\u0022). Records with \u0060\u0060n \u0026lt; k\u0060\u0060 are excluded, so a record with an errored\ngeneration (no successful score) drops out when \u0060\u0060k = num_generations\u0060\u0060. The value is the mean\nover the included records, with \u0060\u0060sample_count\u0060\u0060 = their number (\u0060\u0060None\u0060\u0060 when none).\n\n\u0060\u0060k\u0060\u0060 must be an explicit integer \u003E= 1: the SDKs resolve \u0060\u0060k=None\u0060\u0060 (the run\u0027s\n\u0060\u0060num_generations\u0060\u0060) before the declaration reaches the backend."
     },
     "PercentileStatisticSpec": {
       "title": "PercentileStatisticSpec",
@@ -104524,6 +106779,9 @@
         },
         "oauth2_server_metadata": {
           "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+        },
+        "token_endpoint_auth_method": {
+          "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
         }
       },
       "additionalProperties": false
@@ -107533,6 +109791,55 @@
         }
       }
     },
+    "AdminHeldByOut": {
+      "title": "AdminHeldByOut",
+      "required": [
+        "limit_id",
+        "scope",
+        "amount",
+        "used"
+      ],
+      "type": "object",
+      "properties": {
+        "amount": {
+          "examples": [
+            500
+          ],
+          "title": "Amount",
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "\u0060null\u0060 for an exemption."
+        },
+        "limit_id": {
+          "examples": [
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          ],
+          "title": "Limit Id",
+          "type": "string",
+          "description": "The limit that holds the user or key instead."
+        },
+        "scope": {
+          "description": "\u0060user\u0060, \u0060api_key\u0060 or \u0060user_group\u0060.",
+          "examples": [
+            "user"
+          ],
+          "$ref": "#/components/schemas/LimitScope"
+        },
+        "used": {
+          "examples": [
+            12.5
+          ],
+          "title": "Used",
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "What it counts for the user or key in its window, in its currency."
+        }
+      }
+    },
     "ApiObjectType": {
       "title": "ApiObjectType",
       "enum": [
@@ -109381,7 +111688,7 @@
           "type": "null"
         }
       ],
-      "description": "Determines whether to serve the request using priority or standard capacity."
+      "description": "Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto."
     },
     "FimCompletionRequestStop": {
       "title": "Stop",
@@ -110186,6 +112493,70 @@
         ]
       }
     },
+    "EvaluationRunV2WithRefsResponseDatasetQuery": {
+      "title": "DatasetQuery",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "offset": {
+          "title": "Offset",
+          "minimum": 0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Range selection: index of the first record, in the order the dataset lists its records (within the split when there is one)."
+        },
+        "limit": {
+          "title": "Limit",
+          "minimum": 1,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Range selection: most records selected from \u0060offset\u0060. Null means up to the end of the dataset."
+        },
+        "record_ids": {
+          "title": "Record Ids",
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Record selection: the dataset records the run evaluated, in the order it evaluated them."
+        },
+        "split": {
+          "$ref": "#/components/schemas/DatasetQuerySplitComposed"
+        },
+        "dataset_record_count": {
+          "title": "Dataset Record Count",
+          "minimum": 0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Range or split selection: records in the dataset when the run started. Set by the server."
+        }
+      },
+      "description": "The part of its dataset a run evaluated: a \u0060split\u0060, a range (\u0060offset\u0060, \u0060limit\u0060), both (a range\nwithin the split), or a list of \u0060record_ids\u0060.\n\nNull on a run that covers the whole dataset, or that has no dataset.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/DatasetQuery"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "EvaluationRunV2WithRefsResponseSystem": {
       "title": "SystemV2",
       "required": [
@@ -110329,6 +112700,13 @@
             "null",
             "string"
           ]
+        },
+        "min_coverage": {
+          "title": "Min Coverage",
+          "type": [
+            "null",
+            "number"
+          ]
         }
       },
       "x-client-original-nullable-union": {
@@ -110387,6 +112765,13 @@
             "null",
             "string"
           ]
+        },
+        "min_coverage": {
+          "title": "Min Coverage",
+          "type": [
+            "null",
+            "number"
+          ]
         }
       },
       "x-client-original-nullable-union": {
@@ -110430,6 +112815,71 @@
         "anyOf": [
           {
             "$ref": "#/components/schemas/OptimizationReference"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "PassStatisticSpecGoal": {
+      "title": "GoalSpec",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "operator": {
+          "title": "Operator",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "value": {
+          "$ref": "#/components/schemas/GoalSpecValue"
+        },
+        "min": {
+          "title": "Min",
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "max": {
+          "title": "Max",
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "values": {
+          "title": "Values",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {}
+        },
+        "metric": {
+          "title": "Metric",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "min_coverage": {
+          "title": "Min Coverage",
+          "type": [
+            "null",
+            "number"
+          ]
+        }
+      },
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/GoalSpec"
           },
           {
             "type": "null"
@@ -110481,6 +112931,13 @@
           "type": [
             "null",
             "string"
+          ]
+        },
+        "min_coverage": {
+          "title": "Min Coverage",
+          "type": [
+            "null",
+            "number"
           ]
         }
       },
@@ -110560,6 +113017,13 @@
           "type": [
             "null",
             "string"
+          ]
+        },
+        "min_coverage": {
+          "title": "Min Coverage",
+          "type": [
+            "null",
+            "number"
           ]
         }
       },
@@ -111791,6 +114255,76 @@
         "description": "Backend-specific configuration for the Mistral Cloud backend."
       }
     },
+    "AdminUserUsageOutHeldBy": {
+      "title": "AdminHeldByOut",
+      "required": [
+        "limit_id",
+        "scope",
+        "amount",
+        "used"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "amount": {
+          "examples": [
+            500
+          ],
+          "title": "Amount",
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "\u0060null\u0060 for an exemption."
+        },
+        "limit_id": {
+          "examples": [
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          ],
+          "title": "Limit Id",
+          "type": "string",
+          "description": "The limit that holds the user or key instead."
+        },
+        "scope": {
+          "description": "\u0060user\u0060, \u0060api_key\u0060 or \u0060user_group\u0060.",
+          "examples": [
+            "user"
+          ],
+          "$ref": "#/components/schemas/LimitScope"
+        },
+        "used": {
+          "examples": [
+            12.5
+          ],
+          "title": "Used",
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "What it counts for the user or key in its window, in its currency."
+        }
+      },
+      "examples": [
+        null
+      ],
+      "description": "For the default: the limit that holds this user or key instead of it, when one does.",
+      "x-client-original-nullable-union": {
+        "examples": [
+          null
+        ],
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/AdminHeldByOut"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "For the default: the limit that holds this user or key instead of it, when one does."
+      }
+    },
     "OrganizationMemberCreateRole": {
       "anyOf": [
         {
@@ -112854,6 +115388,14 @@
       ],
       "additionalProperties": {}
     },
+    "OptimizationDetailConfig": {
+      "title": "Config",
+      "type": [
+        "null",
+        "object"
+      ],
+      "additionalProperties": {}
+    },
     "OptimizationDetailOutcome": {
       "title": "Outcome",
       "type": [
@@ -112864,6 +115406,14 @@
     },
     "OptimizationObjectiveSpec": {
       "title": "Objective Spec",
+      "type": [
+        "null",
+        "object"
+      ],
+      "additionalProperties": {}
+    },
+    "OptimizationConfig": {
+      "title": "Config",
       "type": [
         "null",
         "object"
@@ -113340,6 +115890,19 @@
     "SearchChunkResponseMetadata": {
       "title": "Metadata",
       "type": "object"
+    },
+    "AdminLimitOutSetByActorMetadata": {
+      "examples": [
+        {
+          "user_uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        }
+      ],
+      "title": "Set By Actor Metadata",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Who last saved the limit: their IDs."
     },
     "OrganizationUsersCreateOutEmailToUserId": {
       "title": "Email To User Id",
@@ -117445,6 +120008,9 @@
         },
         "oauth2_server_metadata": {
           "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+        },
+        "token_endpoint_auth_method": {
+          "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
         }
       },
       "required": [
@@ -120282,7 +122848,7 @@
         },
         "audio_language": {
           "title": "Audio Language",
-          "pattern": "^\\w{2}$",
+          "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
           "type": "string"
         }
       },
@@ -120361,7 +122927,7 @@
         },
         "language": {
           "title": "Language",
-          "pattern": "^\\w{2}$",
+          "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]\u002B)*$",
           "type": [
             "null",
             "string"
@@ -128591,6 +131157,9 @@
         },
         "oauth2_server_metadata": {
           "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+        },
+        "token_endpoint_auth_method": {
+          "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
         }
       },
       "required": [
@@ -128707,6 +131276,9 @@
         },
         "oauth2_server_metadata": {
           "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+        },
+        "token_endpoint_auth_method": {
+          "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
         }
       },
       "required": [
@@ -128823,6 +131395,9 @@
         },
         "oauth2_server_metadata": {
           "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+        },
+        "token_endpoint_auth_method": {
+          "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
         }
       },
       "required": [
@@ -128939,6 +131514,9 @@
         },
         "oauth2_server_metadata": {
           "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+        },
+        "token_endpoint_auth_method": {
+          "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
         }
       },
       "required": [
@@ -129045,6 +131623,9 @@
             },
             "oauth2_server_metadata": {
               "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodOAuth2ServerMetadata"
+            },
+            "token_endpoint_auth_method": {
+              "$ref": "#/components/schemas/OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod"
             }
           },
           "required": [

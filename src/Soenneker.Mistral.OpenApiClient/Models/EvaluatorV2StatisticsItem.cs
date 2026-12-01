@@ -56,6 +56,8 @@ namespace Soenneker.Mistral.OpenApiClient.Models
                 "f1" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemClassificationStatisticSpec(),
                 "max" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemSimpleNumericStatisticSpec(),
                 "min" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemSimpleNumericStatisticSpec(),
+                "pass_at" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemPassStatisticSpec(),
+                "pass_k" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemPassStatisticSpec(),
                 "percentile" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemOneOf2Variant(),
                 "precision" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemClassificationStatisticSpec(),
                 "recall" => new global::Soenneker.Mistral.OpenApiClient.Models.EvaluatorV2StatisticsItemClassificationStatisticSpec(),

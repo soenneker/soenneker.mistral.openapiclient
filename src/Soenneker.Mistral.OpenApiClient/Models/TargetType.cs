@@ -20,6 +20,10 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         #pragma warning disable CS1591
         Organization,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ENTERPRISE_ACCOUNT")]
+        #pragma warning disable CS1591
+        EnterpriseAccount,
+        #pragma warning restore CS1591
         [EnumMember(Value = "WORKSPACE")]
         #pragma warning disable CS1591
         Workspace,
@@ -231,6 +235,10 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         [EnumMember(Value = "SCHEDULE")]
         #pragma warning disable CS1591
         Schedule,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "OBSERVABILITY_DESTINATION")]
+        #pragma warning disable CS1591
+        ObservabilityDestination,
         #pragma warning restore CS1591
     }
 }

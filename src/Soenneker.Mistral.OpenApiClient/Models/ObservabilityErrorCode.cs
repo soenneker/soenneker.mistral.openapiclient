@@ -184,6 +184,14 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         #pragma warning disable CS1591
         PipelineConfigAlreadyExists,
         #pragma warning restore CS1591
+        [EnumMember(Value = "DESTINATION_NOT_FOUND")]
+        #pragma warning disable CS1591
+        DestinationNotFound,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "DESTINATION_ALREADY_EXISTS")]
+        #pragma warning disable CS1591
+        DestinationAlreadyExists,
+        #pragma warning restore CS1591
         [EnumMember(Value = "PIPELINE_NOT_FOUND")]
         #pragma warning disable CS1591
         PipelineNotFound,

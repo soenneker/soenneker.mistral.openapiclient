@@ -24,5 +24,13 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         #pragma warning disable CS1591
         CustomConnectorsDisabled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "connector_in_another_workspace")]
+        #pragma warning disable CS1591
+        ConnectorInAnotherWorkspace,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connection_in_another_workspace")]
+        #pragma warning disable CS1591
+        ConnectionInAnotherWorkspace,
+        #pragma warning restore CS1591
     }
 }

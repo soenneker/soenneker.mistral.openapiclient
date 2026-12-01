@@ -9,6 +9,7 @@ using Soenneker.Mistral.OpenApiClient.V1.Admin.RateLimit;
 using Soenneker.Mistral.OpenApiClient.V1.Admin.Roles;
 using Soenneker.Mistral.OpenApiClient.V1.Admin.Scim;
 using Soenneker.Mistral.OpenApiClient.V1.Admin.SpendLimit;
+using Soenneker.Mistral.OpenApiClient.V1.Admin.SpendingLimits;
 using Soenneker.Mistral.OpenApiClient.V1.Admin.Usage;
 using Soenneker.Mistral.OpenApiClient.V1.Admin.UserGroups;
 using Soenneker.Mistral.OpenApiClient.V1.Admin.Users;
@@ -55,6 +56,11 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Admin
         public global::Soenneker.Mistral.OpenApiClient.V1.Admin.Scim.ScimRequestBuilder Scim
         {
             get => new global::Soenneker.Mistral.OpenApiClient.V1.Admin.Scim.ScimRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The spendingLimits property</summary>
+        public global::Soenneker.Mistral.OpenApiClient.V1.Admin.SpendingLimits.SpendingLimitsRequestBuilder SpendingLimits
+        {
+            get => new global::Soenneker.Mistral.OpenApiClient.V1.Admin.SpendingLimits.SpendingLimitsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The spendLimit property</summary>
         public global::Soenneker.Mistral.OpenApiClient.V1.Admin.SpendLimit.SpendLimitRequestBuilder SpendLimit

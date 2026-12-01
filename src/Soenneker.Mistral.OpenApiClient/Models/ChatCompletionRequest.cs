@@ -189,7 +189,7 @@ namespace Soenneker.Mistral.OpenApiClient.Models
         /// <summary>Whether to inject a safety prompt before all conversations.</summary>
         public bool? SafePrompt { get => _explicitNullValueSafePrompt; set { _explicitNullValueSafePrompt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safe_prompt"); else _explicitNullProperties?.Remove("safe_prompt"); } }
         private bool? _explicitNullValueSafePrompt = default!;
-        /// <summary>Determines whether to serve the request using priority or standard capacity.</summary>
+        /// <summary>Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.</summary>
         public global::Soenneker.Mistral.OpenApiClient.Models.RequestedServiceTier? ServiceTier { get => _explicitNullValueServiceTier; set { _explicitNullValueServiceTier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tier"); else _explicitNullProperties?.Remove("service_tier"); } }
         private global::Soenneker.Mistral.OpenApiClient.Models.RequestedServiceTier? _explicitNullValueServiceTier = default!;
         /// <summary>Stop generation if this token is detected. Or if one of these tokens is detected when providing an array</summary>

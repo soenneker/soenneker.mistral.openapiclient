@@ -28,7 +28,7 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Observability.Datasets.Item.Records
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RecordsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/observability/datasets/{datasetId}/records{?page*,page_size*}", pathParameters)
+        public RecordsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/observability/datasets/{datasetId}/records{?page*,page_size*,split*,split_path*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,7 +36,7 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Observability.Datasets.Item.Records
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RecordsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/observability/datasets/{datasetId}/records{?page*,page_size*}", rawUrl)
+        public RecordsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/observability/datasets/{datasetId}/records{?page*,page_size*,split*,split_path*}", rawUrl)
         {
         }
         /// <summary>
@@ -171,6 +171,26 @@ namespace Soenneker.Mistral.OpenApiClient.V1.Observability.Datasets.Item.Records
             [QueryParameter("page_size")]
             public int? PageSize { get; set; }
             #pragma warning restore CS1591
+            /// <summary>Only the records of this split: those whose label at `split_path` equals it, as text.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("split")]
+            public string? Split { get; set; }
+#nullable restore
+#else
+            [QueryParameter("split")]
+            public string Split { get; set; }
+#endif
+            /// <summary>Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("split_path")]
+            public string? SplitPath { get; set; }
+#nullable restore
+#else
+            [QueryParameter("split_path")]
+            public string SplitPath { get; set; }
+#endif
         }
     }
 }
